@@ -1,5 +1,8 @@
 # Doz — 遺傳代數 eDSL 與高級 IR 中端轉譯器（MoonBit）
 
+[![doz-ci](https://github.com/vv0101v01/Roz/actions/workflows/ci.yml/badge.svg)](https://github.com/vv0101v01/Roz/actions/workflows/ci.yml)
+[![tests](https://img.shields.io/badge/moon%20test-12%2F12%20%C3%97%203%20targets-brightgreen)]()
+
 > **Doz** = 遺傳代數的可執行公理系統 + 74 種語法 + 定理／演算法引擎
 > ＋ **把高級 IR 轉譯成 MoonBit／迴圈分支張量／型別可轉／普適特徵的中端**。
 >
