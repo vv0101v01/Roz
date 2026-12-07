@@ -1,0 +1,119 @@
+# Doz — hereditary genetic algebra eDSL
+moonc v1.0.0-rc2+ca74ebe6d / moon 0.1.20261207 / preferred_target=wasm
+
+## 7. Doz 中端轉譯器（pipeline）
+  1 lex       : String → Array[Token]（位置＋診斷）
+  2 parse     : Token → Ast（優先級爬升、[x,y] 糖）
+  3 lower     : Ast → Ir（高級 IR，語意保留）
+  4 typecheck : Ir → DozType（純量/向量/張量合流）
+  5 moonbit   : Ir → MoonBit 源碼（SSA 語句式）
+  6 loops     : Ir → 迴圈/分支/張量（imperative 偽碼）
+  7 cast      : 表示互轉（lossless/lossy 標註）
+  8 universal : Ir → 普適特徵（後端無關三地址碼＋契約）
+  9 codegen   : Program（三地址碼）→ 常數摺疊/CSE/死碼
+
+  source: comm(e0,e1) + tau(e2*e3) + wt(e1) * 2
+
+  ── 1 lexers ──
+    21 tokens
+
+  ── 2 ast ──
+    ((comm(e0, e1) + tau((e2 * e3))) + (wt(e1) * 2))
+
+  ── 3 diagnostics ──
+    none
+
+  ── 4 ir ──
+    ret(add(add(comm(load e0, load e1), trace(mul(load e2, load e3))), mul(weight(load e1), lit 2)))
+
+  ── 5 type ──
+    Array[Double]
+
+  ── 6 moonbit ──
+    pub fn doz_gen(a : @doz.Alg) -> Array[Double] {
+      let v1 = bas(a, 0)
+      let v2 = bas(a, 1)
+      let v3 = a.commutator(v1, v2)
+      let v4 = bas(a, 2)
+      let v5 = bas(a, 3)
+      let v6 = a.mul(v4, v5)
+      let v7 = lit(a, a.trace(v6))
+      let v8 = vadd(v3, v7)
+      let v9 = bas(a, 1)
+      let v10 = lit(a, wt_of(a, v9))
+      let v11 = lit(a, 2)
+      let v12 = a.mul(v10, v11)
+      let v13 = vadd(v8, v12)
+      v13
+    }
+    
+
+  ── 7 loops ──
+    rank=2 shape=[4x4] branches=2
+    n := a.n()
+    v0 := zeros(n)
+    v1 := zeros(n)
+    v2 := zeros(n)
+    v3 := zeros(n)
+    v4 := zeros(n)
+    v5 := zeros(n)
+    v6 := zeros(n)
+    v7 := zeros(n)
+    v8 := zeros(n)
+    v9 := zeros(n)
+    v10 := zeros(n)
+    v11 := zeros(n)
+    v12 := zeros(n)
+    for k in 0..<n { v0[k] := if k == 0 { 1.0 } else { 0.0 } }            // basis vector e0
+    for k in 0..<n { v1[k] := if k == 1 { 1.0 } else { 0.0 } }            // basis vector e1
+    for i,j in n×n { k := (i+j) % n; d := a.coef(i,j) - a.coef(j,i); if d != 0 { v2[k] += d * v0[i] * v1[j] } }   // branch: only non-commuting pairs contribute
+    for k in 0..<n { v3[k] := if k == 2 { 1.0 } else { 0.0 } }            // basis vector e2
+    for k in 0..<n { v4[k] := if k == 3 { 1.0 } else { 0.0 } }            // basis vector e3
+    for i,j in n×n { k := (i+j) % n; v5[k] += a.flat[i*n+j] * v3[i] * v4[j] }   // rank-2 tensor contraction
+    t := 0.0; for k in 0..<n { t += v5[k] * a.trace_w[k] }; v6[0] := t   // branch: wrap vs diagonal
+    for k in 0..<n { v7[k] := v2[k] + v6[k] }
+    for k in 0..<n { v8[k] := if k == 1 { 1.0 } else { 0.0 } }            // basis vector e1
+    w := 0.0; for k in 0..<n { w += v8[k] * a.deg[k] }; v9[0] := w   // branch: wrap vs diagonal
+    for k in 0..<n { v10[k] := if k == 0 { 2 } else { 0.0 } }
+    for i,j in n×n { k := (i+j) % n; v11[k] += a.flat[i*n+j] * v9[i] * v10[j] }   // rank-2 tensor contraction
+    for k in 0..<n { v12[k] := v7[k] + v11[k] }
+    return v12
+
+  ── 8 universal ──
+    u1 = load(e0)
+    u2 = load(e1)
+    u3 = comm(u1, u2)
+    u4 = load(e2)
+    u5 = load(e3)
+    u6 = mul(u4, u5)
+    u7 = trace(u6)
+    u8 = add(u3, u7)
+    u9 = load(e1)
+    u10 = weight(u9)
+    u11 = lit(2)
+    u12 = mul(u10, u11)
+    u13 = add(u8, u12)
+
+  ── 9 codegen ──
+    regs=12 cse=1 folded=0 dead=0 clean=13
+
+  ── type-convertible table ──
+    Expr → Array[Double] : lossless
+    Array[Double] → Array[Double] : lossless
+    Array[Double] → Double : lossy(τ collapses the support (kernel ≠ 0 is lost))
+    Double → Array[Double] : lossy(broadcast lands on e_0 only)
+    Array[Double] × Array[Double] → [[Double]] : lossless
+    [[Double]] → Array[Double] : lossy(contraction sums over i+j mod n)
+
+  ── universal contracts ──
+    • ∀x: type_of(x) ∈ {Double, Array[Double], Tensor_r}
+    • comm(x,x) = 0  (mid-end algebraic identity)
+    • seq(a,b) ⇒ a is dead unless it allocates effects
+
+  ── equivalence ──
+    AST-eval ≡ Imp(loops/tensors): ok
+    AST-eval ≡ three-address: ok
+    imp stats: regs=13 rank=2 branches=2
+    ⇒ equivalent=true
+
+# done · all sections are reproducible (deterministic seeds, no external I/O)

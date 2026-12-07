@@ -1,0 +1,64 @@
+# Doz — hereditary genetic algebra eDSL
+moonc v1.0.0-rc2+ca74ebe6d / moon 0.1.20261207 / preferred_target=wasm
+
+## 2. 定理帳本（結構路徑 + 計算路徑）
+  ✓ T1 [EVIDENCED] 遺傳代數 / hereditary algebra
+      ⊢ 對於正交代數 A=⊕K·e_i，左乘算子 L_{e_0} 的譜 ⊆ {t_i} ∪ {0}；遺傳結構因此在乘法算子下完全可解（spectrum is diagonal）。
+      evidence: 3/3 checks via structure
+  ✓ T2 [EVIDENCED] 母函數 / generating functions
+      ⊢ 獨立和的母函數是母函數之積：G_{X+Y}=G_X·G_Y；在係數層面即卷積（conv1d ≡ poly_mul）。
+      evidence: 3/3 checks via computation
+  ✓ T3 [EVIDENCED] 分支過程 / branching processes
+      ⊢ Galton–Watson 過程的滅絕機率 q 是最小非負固定點 q=G(q)；m=G'(1)<1 ⇒ q=1，m>1 ⇒ q<1，而 m=1 時 q=1 若且唯若後代分布非退化（Var>0）。
+      evidence: 6/6 checks via structure+computation
+  ✓ T4 [EVIDENCED] 多基因與重組 / multilocus recombination
+      ⊢ 重組使連鎖不平衡幾何衰減：D_t=(1-r)^t·D_0；半衰期 t_{1/2}=ln(1/2)/ln(1-r)，且只有 r→1 時才在一代內歸零（r=1/2 只折半）。
+      evidence: 4/4 checks via structure+computation
+  ✓ T5 [EVIDENCED] 連鎖不平衡 / linkage disequilibrium
+      ⊢ D=0 ⇔ 兩位點獨立（f(AB)=f(A)f(B)）；D 的絕對值上界由邊緣頻率決定：|D| ≤ min{p_A(1-p_B),(1-p_A)p_B}。
+      evidence: 3/3 checks via computation
+  ✓ T6 [EVIDENCED] 固定點與滅絕機率 / fixed points & extinction
+      ⊢ 單調算子 G 在 [0,1] 上的最小固定點可從 q_0=0 迭代得到（Kleene 不動點定理）；滅絕機率即該最小固定點。
+      evidence: 4/4 checks via structure
+  ✓ T7 [EVIDENCED] 突變基因的存續 / persistence of mutations
+      ⊢ 突變–選擇平衡：有害等位基因在平衡時頻率 p̂≈μ/s；當 s→0（中性）時 p̂→1（突變固定）。
+      evidence: 3/3 checks via structure+computation
+  ✓ T8 [EVIDENCED] 基因漂變 / genetic drift
+      ⊢ Wright–Fisher 抽樣變異數 Var(p_{t+1}|p_t)=p(1-p)/(2N)：與 N 成反比，N→∞ 收斂到確定性演化。
+      evidence: 3/3 checks via computation
+  ✓ T9 [EVIDENCED] 非結合代數 / non-associative algebras
+      ⊢ 結合子 {x,y,z}=(xy)z-x(yz) 對正交代數恆為零（結合）；且 {x,x,z}=0 恆成立（associator 的交錯性），因此非結合性只能出現在 x≠y 的方向上。
+      evidence: 3/3 checks via structure+computation
+  ✓ T10 [EVIDENCED] 權重代數 / weighted algebras
+      ⊢ 權重守恆 wt(x·y)=wt(x)+wt(y) ⇒ 乘法算子保留權重濾鏈 F_k=span{e_i: wt_i≤k}，故 L_x 為分塊上三角，ρ(L_x) ≤ max_k |x_k|·(塊範數)（Gershgorin 上界）。
+      evidence: 3/3 checks via structure
+  ✓ T11 [EVIDENCED] 訓練多項式與訓練根 / training polynomials & roots
+      ⊢ n 個相異節點的資料 (x_i,y_i) 存在唯一 n-1 次插值多項式 T；其根由 Durand–Kerner 迭代求得，且根的和等於 −c_{n-1}/c_n（Vieta）。
+      evidence: 4/4 checks via computation
+  ✓ T12 [EVIDENCED] 平衡態遺傳系統的分類 / classification of equilibria
+      ⊢ 演化算子 E 的不動點 x* 依線性化譜半徑分類：ρ(J)<1 穩定、ρ=1 中性、ρ>1 不穩定；且 x* ∈ Δ（單純形內）。
+      evidence: 4/4 checks via structure+computation
+  ✓ T13 [EVIDENCED] 遺傳系統的分類 / classification of hereditary systems
+      ⊢ 遺傳系統由三元組 (正交性, 權重守恆, 對稱度) 分類為五型；分類對代數同構不變（僅依結構常數的對稱性）。
+      evidence: 4/4 checks via structure
+  ✓ T14 [EVIDENCED] 進化算子的線性化 / linearization of the evolution operator
+      ⊢ 演化算子 E 在均勻分布處的 Fréchet 導數為 J_{km}=∂V_k/∂x_m 的線性組合；穩定 ⇔ ρ(J)<1，且 ρ(J) ≤ ‖J‖_∞（Gershgorin）。
+      evidence: 4/4 checks via structure
+  ✓ T15 [EVIDENCED] 記憶系統 / memory systems
+      ⊢ 長度 k 的線性記憶核把演化方程提升為 k 維線性系統，其譜由伴侶矩陣的伴侶多項式 z^k - Σ a_j z^{k-1-j} 給定；記憶越長，譜半徑越接近核的 ℓ¹ 範數。
+      evidence: 3/3 checks via structure+computation
+  ✓ T16 [EVIDENCED] 希爾伯特空間與二次隨機算子 / Hilbert & QSO
+      ⊢ QSO 在單純形上單調且二次齊性；其迭代使熵單調不減並收斂到最大熵點（均勻分布），即二次熵為 Lyapunov 函數的對偶陳述。
+      evidence: 4/4 checks via computation
+  ✓ T17 [EVIDENCED] 正交消滅公理 / orthogonal annihilation
+      ⊢ 若 A=⊕K e_i 且 e_i·e_j=0 (i≠j)，則每個左乘算子 L_i 是單項式矩陣，且 i≠j 時 L_i·L_j=0：左乘代數在非對角方向完全冪零，交換子代數 [A,A]=0。
+      evidence: 3/3 checks via structure
+  ✓ T18 [EVIDENCED] 半交換權重公理 / semi-commutative weights
+      ⊢ 半交換結構由相位相位因子 φ(j)/φ(i) 實現；相位滿足 2-上循環條件 phase[i][j]·phase[j][i]=1，故扭曲交換化後代數的交換子被 φ 完全控制。
+      evidence: 3/3 checks via structure
+  · T19 [CONJECTURE] 猜想 / open conjecture
+      ⊢ 猜想：對 n≥3 的超臨界多型分支過程，滅絕機率 q 是後代母函數的 n 次代數數，且 q 的代數次數等於後代分布支撐的基數。
+      evidence: 2/3 checks via structure+computation
+
+
+# done · all sections are reproducible (deterministic seeds, no external I/O)

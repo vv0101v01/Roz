@@ -1,0 +1,6 @@
+import {
+  "arena/doz",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")

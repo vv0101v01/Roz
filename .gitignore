@@ -1,0 +1,6 @@
+_build/
+.moon/
+*.exe
+*.wasm
+*.o
+.DS_Store

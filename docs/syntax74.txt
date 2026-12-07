@@ -1,0 +1,95 @@
+# Doz — hereditary genetic algebra eDSL
+moonc v1.0.0-rc2+ca74ebe6d / moon 0.1.20261207 / preferred_target=wasm
+
+## 3. 語法目錄（74 種：60 代數原生 + 14 硬體適配）
+  total=74
+    scalar-numeric: 4
+    polynomial: 5
+    root-finding: 3
+    probability: 2
+    discrete: 3
+    generating-function: 1
+    linear-algebra: 14
+    spectral: 5
+    ode: 3
+    hardware-simd: 22
+    hardware-memory: 4
+    hardware-codegen: 5
+    hardware-ilp: 3
+  S01 [scalar-numeric] kahan_sum(&[f64]) -> f64 | O(n) | wasm-gc,native,js | compensated summation (error-free transformation)
+  S02 [scalar-numeric] pairwise_sum(&[f64]) -> f64 | O(n), depth O(log n) | wasm-gc,native,js | associativity regained by tree reduction
+  S03 [polynomial] horner(&[f64], f64) -> f64 | O(n) | wasm-gc,native,js | training polynomial evaluation
+  S04 [polynomial] horner_with_deriv(&[f64], f64) -> (f64,f64) | O(n) | wasm-gc,native,js | value+slope in one pass (strength reduction)
+  S05 [root-finding] newton_root(&[f64], f64) -> f64 | O(iters·n) | wasm-gc,native,js | training roots
+  S06 [probability] softmax_stable(&[f64]) -> [f64] | O(n) | wasm-gc,native,js | simplex projection
+  S07 [probability] logsumexp(&[f64]) -> f64 | O(n) | wasm-gc,native,js | overflow-safe normalizer
+  S08 [scalar-numeric] dot_compensated(&[f64], &[f64]) -> f64 | O(n) | wasm-gc,native,js | Hilbert inner product, compensated
+  S09 [discrete] gcd(i32,i32) -> i32 | O(log n) | wasm-gc,native,js | weight lattice classification
+  S10 [discrete] pow_int(f64,i32) -> f64 | O(log e) | wasm-gc,native,js | monoid exponentiation
+  S11 [discrete] isqrt(i32) -> i32 | O(log n) | wasm-gc,native,js | block-size selection
+  S12 [scalar-numeric] safe_div(f64,f64) -> f64 | O(1) | wasm-gc,native,js | singular-limit guard
+  S13 [generating-function] conv1d(&[f64], &[f64]) -> [f64] | O(nm) | wasm-gc,native,js | G(s)·H(s) = product of MGFs
+  S14 [polynomial] poly_mul(&[f64],&[f64]) -> [f64] | O(nm) | wasm-gc,native,js | branching-process composition algebra
+  S15 [polynomial] poly_add(&[f64],&[f64]) -> [f64] | O(n) | wasm-gc,native,js | linearity of expectation
+  S16 [polynomial] poly_compose(&[f64],&[f64],i32) -> [f64] | O(n·d²) | wasm-gc,native,js | G_{t+1}=G_t∘G_1
+  S17 [linear-algebra] mat_transpose([[f64]]) -> [[f64]] | O(mn) | wasm-gc,native,js | adjoint of operator
+  S18 [linear-algebra] diag_pow(&[f64], i32) -> [f64] | O(n log t) | wasm-gc,native,js | LD decay (1-r)^t
+  S19 [linear-algebra] det([[f64]]) -> f64 | O(n³) | wasm-gc,native,js | evolution operator volume change
+  S20 [linear-algebra] cholesky([[f64]]) -> [[f64]] | O(n³) | wasm-gc,native,js | Hilbert Gram factor = L Lᵀ
+  S21 [linear-algebra] forward_sub([[f64]],&[f64]) -> [f64] | O(n²) | wasm-gc,native,js | triangular solve
+  S22 [linear-algebra] back_sub([[f64]],&[f64]) -> [f64] | O(n²) | wasm-gc,native,js | triangular solve
+  S23 [linear-algebra] rank1_update([[f64]],f64,&[f64],&[f64]) -> [[f64]] | O(mn) | wasm-gc,native,js | genetic drift covariance update
+  S24 [linear-algebra] trace_sum([[f64]]) -> f64 | O(n) | wasm-gc,native,js | τ functional
+  S25 [linear-algebra] frobenius([[f64]]) -> f64 | O(mn) | wasm-gc,native,js | Hilbert–Schmidt norm
+  S26 [linear-algebra] norm1([[f64]]) -> f64 | O(mn) | wasm-gc,native,js | induced 1-norm
+  S27 [linear-algebra] norm_inf([[f64]]) -> f64 | O(mn) | wasm-gc,native,js | induced ∞-norm
+  S28 [linear-algebra] givens_apply([[f64]],i32,i32) -> [[f64]] | O(n²) | wasm-gc,native,js | orthogonal similarity
+  S29 [linear-algebra] householder_step(&[f64]) -> [f64] | O(n) | wasm-gc,native,js | reflection vector
+  S30 [spectral] jacobi_eigenvalues([[f64]]) -> [f64] | O(sweeps·n³) | wasm-gc,native,js | spectrum of linearized evolution
+  S31 [spectral] companion(&[f64]) -> [[f64]] | O(n²) | wasm-gc,native,js | roots ↔ eigenvalues
+  S32 [spectral] power_iteration([[f64]]) -> [f64] | O(iters·n²) | wasm-gc,native,js | dominant eigenvector = equilibrium
+  S33 [spectral] inverse_iteration([[f64]],f64) -> [f64] | O(iters·n³) | wasm-gc,native,js | extinction mode
+  S34 [linear-algebra] solve_dense([[f64]],&[f64]) -> [f64] | O(n³) | wasm-gc,native,js | steady state
+  S35 [spectral] spectral_radius_shifted([[f64]]) -> f64 | O(iters·n²) | wasm-gc,native,js | growth rate of lineages
+  S36 [ode] expmv([[f64]],&[f64],f64) -> [f64] | O(terms·n²) | wasm-gc,native,js | continuous-time evolution
+  S37 [ode] rk4_step(f,&[f64],f64) -> [f64] | O(n) | wasm-gc,native,js | 4th-order accuracy
+  S38 [ode] adaptive_dt(f64,f64,f64) -> f64 | O(1) | wasm-gc,native,js | step control
+  S39 [root-finding] bisect(f,f64,f64) -> f64 | O(iters) | wasm-gc,native,js | monotone fixed point q=G(q)
+  S40 [root-finding] secant(f,f64,f64) -> f64 | O(iters) | wasm-gc,native,js | superlinear extinction solve
+  S41 [hardware-simd] simd_pack2(f64,f64) -> V128 | O(1) 1 instr | wasm-gc,native,js | lane construction
+  S42 [hardware-simd] simd_unpack2(V128) -> (f64,f64) | O(1) | wasm-gc,native,js | lane extraction
+  S43 [hardware-simd] simd_fma2(V128,V128,V128) -> V128 | O(1) 1 instr | wasm-gc,native,js | a·b+c, single rounding
+  S44 [hardware-simd] simd_nfma2(V128,V128,V128) -> V128 | O(1) | wasm-gc,native,js | c-a·b
+  S45 [hardware-simd] simd_hsum2(V128) -> f64 | O(1) | wasm-gc,native,js | horizontal reduction
+  S46 [hardware-simd] dot_unrolled2(&[f64],&[f64]) -> f64 | O(n/2) | wasm-gc,native,js | dual accumulators, ILP=2
+  S47 [hardware-simd] dot_blocked(&[f64],&[f64],block~) -> f64 | O(n) | wasm-gc,native,js | blocking + tail peeling
+  S48 [hardware-simd] axpy(f64,&[f64],[f64]) -> () | O(n/2) | wasm-gc,native,js | rank-1 update (BLAS-1)
+  S49 [hardware-simd] max_reduce(&[f64]) -> f64 | O(n/2) | wasm-gc,native,js | lane-wise max tree
+  S50 [hardware-simd] gs_simd([[f64]]) -> [[f64]] | O(nk²) | wasm-gc,native,js | orthogonal annihilation, vectorized
+  S51 [hardware-simd] select_mask(V128,V128,V128) -> V128 | O(1) | wasm-gc,native,js | branch-free blend (QSO mixing)
+  S52 [hardware-simd] ge_mask(&[f64],f64) -> [i32] | O(n/2) | wasm-gc,native,js | compare → mask
+  S53 [hardware-simd] bit_not128(V128) -> V128 | O(1) | wasm-gc,native,js | bitwise negation
+  S54 [hardware-simd] bit_mix(V128,V128) -> [V128×4] | O(1) | wasm-gc,native,js | and/or/xor/andnot lattice
+  S55 [hardware-simd] any_true128(V128) -> Bool | O(1) | wasm-gc,native,js | fast-path predicate
+  S56 [hardware-memory] transpose_blocked([[f64]],block~) -> [[f64]] | O(mn) | wasm-gc,native,js | cache-oblivious tiling
+  S57 [hardware-codegen] strength_reduce_mul(i32,i32) -> i32 | O(1) | wasm-gc,native,js | mul → shl
+  S58 [hardware-ilp] sum_unrolled4(&[f64]) -> f64 | O(n/4) | wasm-gc,native,js | unroll by 4, 4 accumulators
+  S59 [hardware-memory] prefetch_touch([f64],i32) -> () | O(n) | wasm-gc,native,js | prefetch distance hint
+  S60 [hardware-simd] map_mask_tail([f64],f) -> () | O(n) | wasm-gc,native,js | vector body + scalar tail
+  S61 [hardware-simd] f64x2 splat/neg/abs/sqrt lanes | O(1) | wasm-gc,native,js | unary lane ops
+  S62 [hardware-simd] f64x2 min/max/pmin/pmax | O(1) | wasm-gc,native,js | predicated min/max
+  S63 [hardware-simd] i32x4 ↔ f32x4 convert (demote/promote) | O(1) | wasm-gc,native,js | width change
+  S64 [hardware-simd] i32x4_trunc_sat_f32x4_s (saturating) | O(1) | wasm-gc,native,js | saturating narrowing
+  S65 [hardware-simd] f64x2_div / f64x2_sqrt (IEEE lanes) | O(1) | wasm-gc,native,js | IEEE-754 lane semantics
+  S66 [hardware-codegen] branch-free select over simplex | O(1) | wasm-gc,native,js | predication over divergence
+  S67 [hardware-memory] struct-of-arrays layout for generations | O(1) layout | wasm-gc,native,js | SoA for coalesced access
+  S68 [hardware-ilp] dependency-chain split (2-way) | O(1) | wasm-gc,native,js | break FMA latency chain
+  S69 [hardware-ilp] loop interchange for matmul (i,k,j) | O(n³) | wasm-gc,native,js | increase arithmetic intensity
+  S70 [hardware-memory] blocked matmul + register tiling | O(n³/B) | wasm-gc,native,js | cache blocking
+  S71 [hardware-codegen] constant folding at eDSL source level | O(nodes) | wasm-gc,native,js | simplify() congruence
+  S72 [hardware-codegen] common-subexpression elimination on AST | O(nodes) | wasm-gc,native,js | hash-consing
+  S73 [hardware-codegen] tail-call / accumulator loop forms | O(n) | wasm-gc,native,js | eliminate stack growth
+  S74 [hardware-simd] v128_any_true guard + fast path | O(1) | wasm-gc,native,js | speculation guard
+
+
+# done · all sections are reproducible (deterministic seeds, no external I/O)

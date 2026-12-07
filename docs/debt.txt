@@ -1,0 +1,12 @@
+# Doz — hereditary genetic algebra eDSL
+moonc v1.0.0-rc2+ca74ebe6d / moon 0.1.20261207 / preferred_target=wasm
+
+## 8. 除錯 · 去重 · 減債 · 清死碼（預算報告）
+  src   : tau((e0*e1) - (e1*e0)) + (e0*e1) + (e1*e0) + 0 + comm(e2,e2) + 3*4*0
+  diags : 0 · before: nodes=28 regs=15 cse=10 folded=1 dead=0 · after: clean=16 ops
+  budget: dup=0.625 dead_ratio=0 score=0.35
+  src   : seq(qso(comm(e0,e1)) * 2 * (3+4) * (e1 + e2), e0) + sum([e0, e1, e0, e1])
+  diags : 0 · before: nodes=23 regs=15 cse=6 folded=1 dead=6 · after: clean=10 ops
+  budget: dup=0.375 dead_ratio=0.375 score=0.4217
+
+# done · all sections are reproducible (deterministic seeds, no external I/O)

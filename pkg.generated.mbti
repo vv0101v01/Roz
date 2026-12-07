@@ -1,0 +1,741 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "arena/doz"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn adaptive_dt(Double, Double, Double) -> Double
+
+pub fn algorithm_audit() -> (Int32, Array[String])
+
+pub fn algorithm_catalog() -> Array[Algorithm]
+
+pub fn any_true128(V128) -> Bool
+
+pub fn approx(Double, Double, eps? : Double) -> Bool
+
+pub fn as_scalar(ArrayView[Double]) -> Double
+
+pub fn as_tensor(ArrayView[Double], ArrayView[Double]) -> Array[Array[Double]]
+
+pub fn audit_axioms() -> Array[Violation]
+
+pub fn axiom_compatibility() -> (Bool, String)
+
+pub fn axpy(Double, ArrayView[Double], Array[Double]) -> Unit
+
+pub fn back_sub(Array[Array[Double]], ArrayView[Double]) -> Array[Double]
+
+pub fn bas(Alg, Int32) -> Array[Double]
+
+pub fn bench_dot(Int32) -> (Double, Double, Double)
+
+pub fn bisect((Double) -> Double, Double, Double, iters? : Int32) -> Double
+
+pub fn bit_mix(V128, V128) -> Array[V128]
+
+pub fn bit_not128(V128) -> V128
+
+pub fn broadcast(Double, Int32) -> Array[Double]
+
+pub fn build_ir_public(Ast) -> Ir
+
+pub fn catalog_summary() -> (Int32, Array[(String, Int32)])
+
+pub fn cholesky(Array[Array[Double]]) -> Array[Array[Double]]
+
+pub fn clamp01(Double) -> Double
+
+pub fn classify_equilibrium(HereditarySystem) -> String
+
+pub fn classify_system(HereditarySystem) -> String
+
+pub fn clean_program(Program) -> Program
+
+pub fn[A, B] combine_verbose(Verbose[A], Verbose[B], String) -> Verbose[Unit]
+
+pub fn companion(ArrayView[Double]) -> Array[Array[Double]]
+
+pub fn compile(String) -> (Program, Ast, Array[Diagnostic])
+
+pub fn const_(Double) -> Expr
+
+pub fn contract(Array[Array[Double]], Alg) -> Array[Double]
+
+pub fn conv1d(ArrayView[Double], ArrayView[Double]) -> Array[Double]
+
+pub fn conversion_table() -> Array[(String, String, Fidelity)]
+
+pub fn cplx(Double, Double) -> Complex
+
+pub fn dead_ops(Array[Op], Int32, Int32) -> Array[Op]
+
+pub fn debt_report(Ast, Program) -> DebtReport
+
+pub fn det(Array[Array[Double]]) -> Double
+
+pub fn diag_pow(ArrayView[Double], Int32) -> Array[Double]
+
+pub fn discover_theorems() -> Array[Theorem]
+
+pub fn dot(ArrayView[Double], ArrayView[Double]) -> Double
+
+pub fn dot_blocked(ArrayView[Double], ArrayView[Double], block? : Int32) -> Double
+
+pub fn dot_compensated(ArrayView[Double], ArrayView[Double]) -> Double
+
+pub fn dot_unrolled2(ArrayView[Double], ArrayView[Double]) -> Double
+
+pub fn doz_compile_fn(String) -> (Alg) -> Array[Double]
+
+pub fn doz_eval(String, Alg) -> (Bool, Array[Double], Array[String])
+
+pub fn drift_variance(Double, Int32) -> Double
+
+pub fn e(Int32) -> Expr
+
+pub fn entropy(ArrayView[Double]) -> Double
+
+pub fn expmv(Array[Array[Double]], ArrayView[Double], Double, terms? : Int32) -> Array[Double]
+
+pub fn expr_of_ir(Ir) -> Expr
+
+pub fn extinction_probability(ArrayView[Double], iters? : Int32) -> Double
+
+pub fn find_counterexample(Alg, (Array[Double], Array[Double]) -> Array[Double], (Array[Double], Array[Double]) -> Array[Double], Int32) -> (Int32, Double)
+
+pub fn fixation_probability(Double, Int32, Double) -> Double
+
+pub fn forward_sub(Array[Array[Double]], ArrayView[Double]) -> Array[Double]
+
+pub fn fresh_name(String) -> String
+
+pub fn frobenius(Array[Array[Double]]) -> Double
+
+pub fn gcd(Int32, Int32) -> Int32
+
+pub fn ge_mask(ArrayView[Double], Double) -> Array[Int32]
+
+pub fn gershgorin_bound(Array[Array[Double]]) -> Double
+
+pub fn givens_apply(Array[Array[Double]], Int32, Int32) -> Array[Array[Double]]
+
+pub fn global_axioms() -> Array[Axiom]
+
+pub fn graded_product(ArrayView[Double], Int32, ArrayView[Double], Int32) -> (Array[Double], Int32)
+
+pub fn graded_sign(Int32, Int32) -> Double
+
+pub fn gs_simd(Array[Array[Double]]) -> Array[Array[Double]]
+
+pub fn gw_compose(ArrayView[Double], ArrayView[Double], Int32) -> Array[Double]
+
+pub fn gw_mgf(ArrayView[Double], Double) -> Double
+
+pub fn higher_weight_conservation_axiom() -> Axiom
+
+pub fn hilbert_quadratic_stochastic_axiom() -> Axiom
+
+pub fn horner(ArrayView[Double], Double) -> Double
+
+pub fn horner_with_deriv(ArrayView[Double], Double) -> (Double, Double)
+
+pub fn householder_step(ArrayView[Double]) -> Array[Double]
+
+pub fn identity(Int32) -> Array[Array[Double]]
+
+pub fn inverse_iteration(Array[Array[Double]], Double, iters? : Int32) -> Array[Double]
+
+pub fn ir_of(Ast) -> Ir
+
+pub fn isqrt(Int32) -> Int32
+
+pub fn jacobi_eigenvalues(Array[Array[Double]], sweeps? : Int32) -> Array[Double]
+
+pub fn join_ty(DozType, DozType) -> DozType
+
+pub fn kahan_sum(ArrayView[Double]) -> Double
+
+pub fn kernel(Array[Array[Double]]) -> Array[Array[Double]]
+
+pub fn koszul_consistent(Int32, Int32, Int32) -> Bool
+
+pub fn ld_bound(Double, Double) -> Double
+
+pub fn ld_decay(Double, Double, Int32) -> Double
+
+pub fn left_mul_matrix(Alg, Int32) -> Array[Array[Double]]
+
+pub fn left_symmetric_axiom() -> Axiom
+
+pub fn lex(String) -> (Array[Token], Array[Diagnostic])
+
+pub fn[A, B] lift(A, Verbose[B]) -> Verbose[A]
+
+pub fn linkage_disequilibrium(Double, Double, Double) -> Double
+
+pub fn lit(Alg, Double) -> Array[Double]
+
+pub fn logsumexp(ArrayView[Double]) -> Double
+
+pub fn map_mask_tail(Array[Double], (Double) -> Double) -> Unit
+
+pub fn[A] map_verbose(Verbose[A], (A) -> A) -> Verbose[A]
+
+pub fn mat_mul(Array[Array[Double]], Array[Array[Double]]) -> Array[Array[Double]]
+
+pub fn mat_transpose(Array[Array[Double]]) -> Array[Array[Double]]
+
+pub fn mat_vec(Array[Array[Double]], ArrayView[Double]) -> Array[Double]
+
+pub fn max_reduce(ArrayView[Double]) -> Double
+
+pub fn midend_pipeline() -> Array[String]
+
+pub fn min_reduce(ArrayView[Double]) -> Double
+
+pub fn mutation_selection_equilibrium(Double, Double) -> Double
+
+pub fn newton_root(ArrayView[Double], Double, iters? : Int32) -> Double
+
+pub fn noncommutative_hereditary_axiom() -> Axiom
+
+pub fn norm1(Array[Array[Double]]) -> Double
+
+pub fn norm2(ArrayView[Double]) -> Double
+
+pub fn norm_inf(Array[Array[Double]]) -> Double
+
+pub fn normalize_l1(Array[Double]) -> Array[Double]
+
+pub fn offspring_mean(ArrayView[Double]) -> Double
+
+pub fn orthogonal_annihilation_axiom() -> Axiom
+
+pub fn pairwise_sum(ArrayView[Double]) -> Double
+
+pub fn parse(String) -> (Ast, Array[Diagnostic])
+
+pub fn partial_symmetry_axiom() -> Axiom
+
+pub fn poly_add(ArrayView[Double], ArrayView[Double]) -> Array[Double]
+
+pub fn poly_compose(ArrayView[Double], ArrayView[Double], Int32) -> Array[Double]
+
+pub fn poly_deriv(ArrayView[Double]) -> Array[Double]
+
+pub fn poly_eval(ArrayView[Double], Double) -> Double
+
+pub fn poly_mul(ArrayView[Double], ArrayView[Double]) -> Array[Double]
+
+pub fn pow_int(Double, Int32) -> Double
+
+pub fn power_iteration(Array[Array[Double]], iters? : Int32) -> Array[Double]
+
+pub fn prefetch_touch(Array[Double], Int32) -> Unit
+
+pub fn print_loops(ImpProg) -> String
+
+pub fn quadratic_entropy(ArrayView[Double]) -> Double
+
+pub fn rank(Array[Array[Double]]) -> Int32
+
+pub fn rank1_update(Array[Array[Double]], Double, ArrayView[Double], ArrayView[Double]) -> Array[Array[Double]]
+
+pub fn render_ledger() -> String
+
+pub fn rk4_step((Array[Double]) -> Array[Double], ArrayView[Double], Double) -> Array[Double]
+
+pub fn rref(Array[Array[Double]]) -> (Array[Array[Double]], Array[Int32])
+
+pub fn run_imp(ImpProg, Alg) -> Array[Double]
+
+pub fn run_pipeline(String) -> Array[(String, String)]
+
+pub fn run_program(Program, Alg) -> Array[Double]
+
+pub fn safe_div(Double, Double, fallback? : Double) -> Double
+
+pub fn secant((Double) -> Double, Double, Double, iters? : Int32) -> Double
+
+pub fn select_mask(V128, V128, V128) -> V128
+
+pub fn semi_commutative_weight_axiom() -> Axiom
+
+pub fn show_bench((Double, Double, Double)) -> String
+
+pub fn show_complexes(Array[Complex]) -> String
+
+pub fn show_mask(Array[Int32]) -> String
+
+pub fn show_mat(Array[Array[Double]]) -> String
+
+pub fn show_trace(Array[String]) -> String
+
+pub fn show_vec(ArrayView[Double]) -> String
+
+pub fn simd_fma2(V128, V128, V128) -> V128
+
+pub fn simd_hsum2(V128) -> Double
+
+pub fn simd_nfma2(V128, V128, V128) -> V128
+
+pub fn simd_pack2(Double, Double) -> V128
+
+pub fn simd_unpack2(V128) -> (Double, Double)
+
+pub fn softmax_stable(ArrayView[Double]) -> Array[Double]
+
+pub fn solve_dense(Array[Array[Double]], ArrayView[Double]) -> Array[Double]
+
+pub fn spectral_radius(Array[Array[Double]], iters? : Int32) -> Double
+
+pub fn spectral_radius_shifted(Array[Array[Double]]) -> Double
+
+pub fn strength_reduce_mul(Int32, Int32) -> Int32
+
+pub fn sum_unrolled4(ArrayView[Double]) -> Double
+
+pub fn super_commutator_sign(Int32, Int32) -> Double
+
+pub fn syntax_catalog() -> Array[Syntax]
+
+pub fn syntax_for_backend(Backend) -> Array[Syntax]
+
+pub fn tensor_superalgebra_axiom() -> Axiom
+
+pub fn to_imp(Ir) -> ImpProg
+
+pub fn to_loop(String, Ir) -> LoopForm
+
+pub fn to_moonbit(String, Ir) -> MoonbitFn
+
+pub fn to_moonbit_full(String, Ir) -> MoonbitFn
+
+pub fn to_universal(Ir) -> UniversalForm
+
+pub fn trace_sum(Array[Array[Double]]) -> Double
+
+pub fn training_polynomial(ArrayView[Double], ArrayView[Double]) -> Array[Double]
+
+pub fn training_roots(ArrayView[Double], iters? : Int32) -> Array[Complex]
+
+pub fn transpose_blocked(Array[Array[Double]], block? : Int32) -> Array[Array[Double]]
+
+pub fn type_check(Ir) -> (Bool, Array[String])
+
+pub fn type_of(Ir) -> DozType
+
+pub fn vadd(Array[Double], Array[Double]) -> Array[Double]
+
+pub fn vec(Array[Expr]) -> Array[Expr]
+
+pub fn[A] verbose(A) -> Verbose[A]
+
+pub fn verify_equivalence(String, Alg) -> (Bool, Array[String])
+
+pub fn verify_midend(String, Alg) -> (Bool, Array[String])
+
+pub fn vneg(Array[Double]) -> Array[Double]
+
+pub fn vscale(Double, Array[Double]) -> Array[Double]
+
+pub fn vsum(Array[Expr]) -> Expr
+
+pub fn vsum_vec(Array[Array[Double]]) -> Array[Double]
+
+pub fn[A] with_trace(A, Array[String]) -> Verbose[A]
+
+pub fn wt_of(Alg, Array[Double]) -> Double
+
+pub fn zero() -> Expr
+
+// Errors
+
+// Types and methods
+pub(all) struct Alg {
+  names : Array[String]
+  mut flat : Array[Double]
+  mut deg : Array[Double]
+  mut trace_w : Array[Double]
+  mut phase : Array[Double]
+  mut log : Array[String]
+  mut wrap : Bool
+}
+pub fn Alg::assoc_defect(Self, ArrayView[Double], ArrayView[Double], ArrayView[Double]) -> Array[Double]
+pub fn Alg::assoc_defect_arr(Self, Array[Double], Array[Double], Array[Double]) -> Array[Double]
+pub fn Alg::coef(Self, Int32, Int32) -> Double
+pub fn Alg::commutator(Self, ArrayView[Double], ArrayView[Double]) -> Array[Double]
+pub fn Alg::commutator_arr(Self, Array[Double], Array[Double]) -> Array[Double]
+pub fn Alg::general(Array[String], Array[Array[Array[Double]]]) -> Self
+pub fn Alg::index(Self, Int32, Int32) -> Int32
+pub fn Alg::is_orthogonal(Self) -> Bool
+pub fn Alg::mul(Self, ArrayView[Double], ArrayView[Double]) -> Array[Double]
+pub fn Alg::n(Self) -> Int32
+pub fn Alg::orthogonal(Int32, t? : Array[Double]) -> Self
+pub fn Alg::standard(Int32, weights? : Array[Double]) -> Self
+pub fn Alg::target(Self, Int32, Int32) -> Int32
+pub fn Alg::trace(Self, ArrayView[Double]) -> Double
+pub fn Alg::weight_conserved(Self, ArrayView[Double]) -> Bool
+pub fn Alg::weight_conserved_truncated(Self, ArrayView[Double]) -> Bool
+
+pub(all) struct Algorithm {
+  id : String
+  name : String
+  theorem : String
+  syntaxes : Array[String]
+  complexity : String
+  note : String
+  run : () -> String
+}
+pub fn Algorithm::show(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Ast {
+  ANum(Int32)
+  ARep(Int32)
+  ALit(String)
+  ABin(Char, Ast, Ast)
+  ANeg(Ast)
+  ACall(String, Array[Ast])
+  AList(Array[Ast])
+}
+pub fn Ast::show(Self) -> String
+pub fn Ast::size(Self) -> Int32
+
+pub(all) struct Axiom {
+  name : String
+  scope : Scope
+  layer : Layer
+  statement : String
+  check : () -> Bool
+}
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum Backend {
+  WasmGc
+  Native
+  Js
+}
+pub fn Backend::name(Self) -> String
+
+pub(all) struct Complex {
+  re : Double
+  im : Double
+}
+pub fn Complex::abs(Self) -> Double
+pub fn Complex::add(Self, Self) -> Self
+pub fn Complex::div(Self, Self) -> Self
+pub fn Complex::mul(Self, Self) -> Self
+pub fn Complex::sub(Self, Self) -> Self
+pub impl Show for Complex
+
+pub(all) struct DebtReport {
+  nodes : Int32
+  regs : Int32
+  cse_hits : Int32
+  folded : Int32
+  dead : Int32
+  duplicate_ratio : Double
+  dead_ratio : Double
+  score : Double
+}
+pub fn DebtReport::show(Self) -> String
+
+pub(all) struct Diagnostic {
+  stage : String
+  line : Int32
+  col : Int32
+  message : String
+  hint : String
+}
+pub fn Diagnostic::show(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DozType {
+  TUnit
+  TScalar
+  TVec
+  TMat
+  TTensor(Int32)
+  TFn
+}
+pub fn DozType::show(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Expr {
+  EBase(Int32)
+  EZero
+  EConst(Double)
+  EAdd(Expr, Expr)
+  ESub(Expr, Expr)
+  ENeg(Expr)
+  EScale(Double, Expr)
+  EMul(Expr, Expr)
+  ECommutator(Expr, Expr)
+  EAssociator(Expr, Expr, Expr)
+  ETraceOf(Expr)
+  EWeightOf(Expr)
+  EApply(Expr, Expr)
+  ESum(Array[Expr])
+}
+pub fn Expr::eval(Self, Alg) -> Verbose[Array[Double]]
+pub fn Expr::key(Self) -> String
+pub fn Expr::simplify(Self) -> Self
+pub fn Expr::size(Self) -> Int32
+pub fn Expr::to_string(Self) -> String
+pub impl DozCast for Expr
+pub impl Add for Expr
+pub impl Div for Expr
+pub impl Mul for Expr
+pub impl Neg for Expr
+pub impl Sub for Expr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Fidelity {
+  Lossless
+  Lossy(String)
+}
+pub fn Fidelity::tag(Self) -> String
+
+pub(all) struct HereditarySystem {
+  alg : Alg
+  fitness : Array[Double]
+  mutation : Double
+  recombination : Double
+  memory_kernel : Array[Double]
+}
+pub fn HereditarySystem::fixed_point(Self, iters? : Int32, tol? : Double) -> Array[Double]
+pub fn HereditarySystem::jacobian(Self, ArrayView[Double]) -> Array[Array[Double]]
+pub fn HereditarySystem::of(Alg, fitness? : Array[Double], mutation? : Double, recombination? : Double, memory? : Array[Double]) -> Self
+pub fn HereditarySystem::step(Self, ArrayView[Double]) -> Array[Double]
+
+pub(all) struct Hilbert {
+  n : Int32
+  gram : Array[Array[Double]]
+}
+pub fn Hilbert::ip(Self, ArrayView[Double], ArrayView[Double]) -> Double
+pub fn Hilbert::norm(Self, ArrayView[Double]) -> Double
+pub fn Hilbert::orthonormalize(Self, Array[Array[Double]]) -> Array[Array[Double]]
+pub fn Hilbert::std(Int32) -> Self
+pub fn Hilbert::weighted(Array[Double]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Imp {
+  ILoad(Int32, Int32)
+  ILit(Double, Int32)
+  IAdd(Int32, Int32, Int32)
+  IMul(Int32, Int32, Int32)
+  INeg(Int32, Int32)
+  IScale(Double, Int32, Int32)
+  IComm(Int32, Int32, Int32)
+  IAssoc(Int32, Int32, Int32, Int32)
+  ITr(Int32, Int32)
+  IWt(Int32, Int32)
+  IQso(Int32, Int32)
+  ISeq(Int32)
+  IRet(Int32)
+}
+
+pub(all) struct ImpProg {
+  ops : Array[Imp]
+  regs : Int32
+  rank : Int32
+  branches : Array[String]
+}
+
+pub(all) struct Individual {
+  x : Array[Double]
+  genotype : Array[Int32]
+}
+pub fn Individual::of(Array[Double]) -> Self
+pub fn Individual::pure(Int32, Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Ir {
+  Load(Int32)
+  Lit(Double)
+  Add(Ir, Ir)
+  Mul(Ir, Ir)
+  Neg(Ir)
+  Scale(Double, Ir)
+  Comm(Ir, Ir)
+  Assoc(Ir, Ir, Ir)
+  Tr(Ir)
+  Wt(Ir)
+  Qso(Ir)
+  Seq(Ir, Ir)
+  Sum(Array[Ir])
+  Ret(Ir)
+}
+pub fn Ir::show(Self) -> String
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum Layer {
+  L0_Orthogonal
+  L1_Genetic
+  L2_TensorHilbert
+  L3_Local
+}
+
+pub(all) struct LoopForm {
+  code : String
+  rank : Int32
+  shape : Array[Int32]
+  branches : Array[String]
+}
+pub fn LoopForm::show(Self) -> String
+
+pub(all) struct MoonbitFn {
+  name : String
+  src : String
+  laws : Array[String]
+}
+pub fn MoonbitFn::show(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Op {
+  OLoad(Int32)
+  OLit(Double)
+  OAdd(Int32, Int32, Int32)
+  OMul(Int32, Int32, Int32)
+  ONeg(Int32, Int32)
+  OComm(Int32, Int32, Int32)
+  OAssoc(Int32, Int32, Int32, Int32)
+  OTr(Int32, Int32)
+  OWt(Int32, Int32)
+  OQso(Int32, Int32)
+  ORet(Int32)
+}
+pub fn Op::show(Self) -> String
+
+pub(all) struct Pipeline {
+  stages : Array[(String, (Array[Double]) -> Array[Double])]
+}
+pub fn Pipeline::labels(Self) -> Array[String]
+pub fn Pipeline::new() -> Self
+pub fn Pipeline::run(Self, Array[Double]) -> Array[Array[Double]]
+pub fn Pipeline::then(Self, String, (Array[Double]) -> Array[Double]) -> Self
+
+pub(all) struct Program {
+  ops : Array[Op]
+  keys : Array[String]
+  reg_count : Int32
+  folded : Int32
+  cse_hits : Int32
+  dead_ops : Int32
+}
+
+pub(all) struct QSO {
+  n : Int32
+  p : Array[Array[Array[Double]]]
+}
+pub fn QSO::apply(Self, ArrayView[Double]) -> Array[Double]
+pub fn QSO::from_alg(Alg) -> Self
+pub fn QSO::is_stochastic(Self, eps? : Double) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Route {
+  Structural
+  Computational
+  Mixed
+}
+pub fn Route::tag(Self) -> String
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum Scope {
+  Global
+  Local
+}
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum Status {
+  Proved
+  Evidenced
+  Conjecture
+}
+pub fn Status::tag(Self) -> String
+
+pub(all) struct Syntax {
+  id : String
+  family : String
+  signature : String
+  complexity : String
+  backends : Array[String]
+  law : String
+}
+pub fn Syntax::show(Self) -> String
+
+pub(all) struct Tensor2 {
+  n : Int32
+  c : Array[Array[Double]]
+  parity : Array[Int32]
+}
+pub fn Tensor2::basis(Int32, Int32, Int32, Double) -> Self
+pub fn Tensor2::new(Int32, parity? : Array[Int32]) -> Self
+pub fn Tensor2::of_vectors(ArrayView[Double], ArrayView[Double]) -> Self
+
+pub(all) struct Theorem {
+  id : String
+  topic : String
+  statement : String
+  route : Route
+  status : Status
+  evidence : Array[(String, Bool)]
+}
+pub fn Theorem::ok(Self) -> Bool
+pub fn Theorem::render(Self) -> String
+
+pub(all) struct Token {
+  kind : TokenKind
+  line : Int32
+  col : Int32
+}
+pub fn Token::show(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TokenKind {
+  TInt(Int32)
+  TIdent(String)
+  TPlus
+  TMinus
+  TStar
+  TSlash
+  TLParen
+  TRParen
+  TLBracket
+  TRBracket
+  TComma
+  TLBrace
+  TRBrace
+  TEof
+}
+
+pub(all) struct UniversalForm {
+  nodes : Array[(String, String, Array[String])]
+  effects : Array[String]
+  contracts : Array[String]
+}
+pub fn UniversalForm::show(Self) -> String
+
+#derive(@debug.Debug)
+pub(all) struct Verbose[A] {
+  value : A
+  trace : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Violation {
+  axiom : String
+  detail : String
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait DozCast {
+  fn to_vec(Self, Alg) -> Array[Double]
+}
+pub impl DozCast for Array[Double]
