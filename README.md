@@ -125,8 +125,10 @@ before: nodes=23 regs=15 cse=6 folded=1 dead=6 · after: clean=10 ops
 budget: dup=0.375 dead_ratio=0.375 score=0.4217
 ```
 
-CI 用 `scripts/check_budget.py` 把這些數字變成門檻（`DOZ_MAX_DUP_RATIO` /
-`DOZ_MAX_DEAD_RATIO` / `DOZ_MAX_DEBT_SCORE`），超標即紅燈。
+CI 用 `scripts/check_budget.py` 把這些數字變成門檻（`DOZ_MAX_DUP_RATIO=0.80` /
+`DOZ_MAX_DEAD_RATIO=0.45` / `DOZ_MAX_DEBT_SCORE=0.60`），超標即紅燈。
+第二個 demo 刻意注入死碼（`seq(..., e0)` + 重複 `e0`），死碼率 0.375 是預算內的預期值，
+`clean_program` 會把 23 條指令清成 10 條——這正是「減債清死碼」被量測的地方。
 
 ---
 

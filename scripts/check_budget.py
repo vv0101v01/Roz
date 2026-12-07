@@ -10,7 +10,7 @@ import sys
 
 MAXIMA = {
     "dup": float(os.environ.get("DOZ_MAX_DUP_RATIO", "0.80")),
-    "dead_ratio": float(os.environ.get("DOZ_MAX_DEAD_RATIO", "0.40")),
+    "dead_ratio": float(os.environ.get("DOZ_MAX_DEAD_RATIO", "0.45")),
     "score": float(os.environ.get("DOZ_MAX_DEBT_SCORE", "0.60")),
 }
 

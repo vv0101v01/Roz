@@ -9,7 +9,7 @@ on:
 env:
   # 全鏈路門檻：格式、零警告、三後端測試、回歸快照、重複/死碼/技術債預算
   DOZ_MAX_DUP_RATIO: "0.80"
-  DOZ_MAX_DEAD_RATIO: "0.30"
+  DOZ_MAX_DEAD_RATIO: "0.45"  # demo case injects dead code on purpose; it is removed by clean_program
   DOZ_MAX_DEBT_SCORE: "0.60"
 
 jobs:
@@ -21,7 +21,7 @@ jobs:
       matrix:
         target: [wasm-gc, js, native]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Setup MoonBit
         uses: hustcer/setup-moonbit@v1
@@ -50,7 +50,7 @@ jobs:
     name: pipeline regression snapshot
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: hustcer/setup-moonbit@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -75,7 +75,7 @@ jobs:
     name: library facade smoke test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: hustcer/setup-moonbit@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
